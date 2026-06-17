@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -22,6 +23,91 @@ namespace LearnCS
             Console.WriteLine($"First car: {car[0]}");
             Console.WriteLine($"Second car: {car[1]}");
             Console.WriteLine($"Third car: {car[2]}");
+
+            //List
+            List<int> numbers = new List<int>();
+            numbers.Add( 1 );
+            numbers.Add(2121);
+            numbers.Add(233);
+            Console.WriteLine($"First number: {numbers[0]}");
+            Console.WriteLine($"Second number: {numbers[1]}");
+            Console.WriteLine($"Third number: {numbers[2]}");
+            numbers.Remove(2121);
+            Console.WriteLine($"After removing 2121, second number: {numbers[1]}");
+            numbers.Add(21);
+            numbers[0] = numbers[1] + numbers[2];
+            Console.WriteLine($"After changing first number, first number: {numbers[0]}");
+
+            //Dictionary
+            Dictionary<string,float> products = new Dictionary<string,float>();
+            products.Add("Apple", 1.2f);
+            products.Add("Banana", 0.5f);
+            products.Add("Orange", 0.8f);
+            Console.WriteLine($"Price of Apple: {products["Apple"]}");
+            Console.WriteLine($"Price of Banana: {products["Banana"]}");
+
+
+            Console.WriteLine($"Price of Orange: {products["Orange"]}");
+            if (a > b) Console.WriteLine("a is greater than b");
+
+            if (products.Count > 0)
+            {
+                Console.WriteLine("Products are available");
+            }
+            else Console.WriteLine("No products available");
+
+            int age = 16;
+            if (age <= 18) Console.WriteLine("You are a minor");
+            else if (age >= 12) Console.WriteLine("You are a teenager");
+            else Console.WriteLine("You are an adult");
+
+
+            Char grade = 'B';
+            switch (grade) { 
+             case 'A':
+                Console.WriteLine("Excellent!");
+                break;
+            case 'B':
+                Console.WriteLine("Well done");
+                break;
+            case 'C':
+                Console.WriteLine("Good");
+                break;
+            case 'D':
+                Console.WriteLine("You passed");
+                break;
+            case 'F':
+                Console.WriteLine("Better try again");
+                break;
+            default:
+                Console.WriteLine("Invalid grade");
+                break;
+                 }
+
+
+            for (int i = 0; i < 5; i++)
+            {
+                Console.WriteLine($"For loop iteration: {i}");
+            }
+
+            bool isTrue = true;
+            int counter = 0;
+            while (isTrue)
+            {
+                Console.WriteLine("While loop iteration");
+                if (counter > 10)
+                {
+                    isTrue = false;
+                }
+                counter++;
+            }
+
+
+            foreach (string c in car)
+            {
+                Console.WriteLine($"Car: {c}");
+            } 
+
         }
     }
 }
