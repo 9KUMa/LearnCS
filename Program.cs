@@ -26,7 +26,7 @@ namespace LearnCS
 
             //List
             List<int> numbers = new List<int>();
-            numbers.Add( 1 );
+            numbers.Add(1);
             numbers.Add(2121);
             numbers.Add(233);
             Console.WriteLine($"First number: {numbers[0]}");
@@ -39,7 +39,7 @@ namespace LearnCS
             Console.WriteLine($"After changing first number, first number: {numbers[0]}");
 
             //Dictionary
-            Dictionary<string,float> products = new Dictionary<string,float>();
+            Dictionary<string, float> products = new Dictionary<string, float>();
             products.Add("Apple", 1.2f);
             products.Add("Banana", 0.5f);
             products.Add("Orange", 0.8f);
@@ -63,26 +63,27 @@ namespace LearnCS
 
 
             Char grade = 'B';
-            switch (grade) { 
-             case 'A':
-                Console.WriteLine("Excellent!");
-                break;
-            case 'B':
-                Console.WriteLine("Well done");
-                break;
-            case 'C':
-                Console.WriteLine("Good");
-                break;
-            case 'D':
-                Console.WriteLine("You passed");
-                break;
-            case 'F':
-                Console.WriteLine("Better try again");
-                break;
-            default:
-                Console.WriteLine("Invalid grade");
-                break;
-                 }
+            switch (grade)
+            {
+                case 'A':
+                    Console.WriteLine("Excellent!");
+                    break;
+                case 'B':
+                    Console.WriteLine("Well done");
+                    break;
+                case 'C':
+                    Console.WriteLine("Good");
+                    break;
+                case 'D':
+                    Console.WriteLine("You passed");
+                    break;
+                case 'F':
+                    Console.WriteLine("Better try again");
+                    break;
+                default:
+                    Console.WriteLine("Invalid grade");
+                    break;
+            }
 
 
             for (int i = 0; i < 5; i++)
@@ -129,11 +130,69 @@ namespace LearnCS
             void NumberCompar(int x, int y)
             {
                 Console.WriteLine("void");
-                if (x > y) Console.WriteLine( $"{x} is greater than {y}");
+                if (x > y) Console.WriteLine($"{x} is greater than {y}");
                 else if (x < y) Console.WriteLine($"{x} is less than {y}");
                 else Console.WriteLine($"{x} is equal to {y}");
             }
             NumberCompar(1, 5);
+
+            List<Player> players = new List<Player>();
+
+            for (int i = 0; i < 10; i++) { players.Add(new Player()); } // add 10 default players to the list
+
+            
+
+            players.Add(new Player("Yuuma", 10, 100));
+            players.Add(new Player("Kuma", 20, 200));
+            players.Add(new Player("Miku", 30, 300));
+
+            /*
+            players[0].Name = "Yuuma";
+            players[1].Name = "Kuma";
+            players[2].Name = "Miku";
+
+            players[0].Level = 10;
+            players[1].Level = 20;
+            players[2].Level = 30;*/
+
+            foreach (Player p in players)
+            {
+                Console.WriteLine($"Player name: {p.Name}, level: {p.Level}, health: {p.Health}");
+
+            }
+        }
+    }
+
+    class Player
+    {
+        string name;
+        int level;
+        int health;
+
+
+        public string Name
+        {
+            get { return name; }
+            set { name = value; }
+        }
+        public int Level
+        {
+            get { return level; }
+            set { level = value; }
+        }
+
+        public int Health
+        {
+            get { return health; }
+            set { health = value; }
+        }
+
+        //Constructor
+        public Player(string name = "Unknown", int level = 1, int health = 100)
+        {
+            this.name = name;
+            this.level = level;
+            this.health = health;
         }
     }
 }
