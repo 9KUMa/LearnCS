@@ -106,8 +106,34 @@ namespace LearnCS
             foreach (string c in car)
             {
                 Console.WriteLine($"Car: {c}");
-            } 
+            }
 
+
+            //Functions
+            string Hello(string name = "eiei") { return $"Hlello, {name}!"; }
+
+            string h = Hello("Yuuma");
+            Console.WriteLine(h);
+            Console.WriteLine(Hello("Kuma"));
+            Console.WriteLine(Hello());
+
+
+            string NumberComparison(int x, int y)
+            {
+                if (x > y) return $"{x} is greater than {y}";
+                else if (x < y) return $"{x} is less than {y}";
+                else return $"{x} is equal to {y}";
+            }
+            Console.WriteLine(NumberComparison(10, 5));
+
+            void NumberCompar(int x, int y)
+            {
+                Console.WriteLine("void");
+                if (x > y) Console.WriteLine( $"{x} is greater than {y}");
+                else if (x < y) Console.WriteLine($"{x} is less than {y}");
+                else Console.WriteLine($"{x} is equal to {y}");
+            }
+            NumberCompar(1, 5);
         }
     }
 }
